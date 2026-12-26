@@ -136,6 +136,18 @@ SecureNet-Enterprise-Network/
 
 SecureNet is an **educational simulation**, not a production deployment. Basic device access protection—including an enable secret, password encryption, a login banner, and console password—was configured on **R-HQ and S-HQ only**. These controls were not applied to every router and switch. SSH and a dedicated firewall or ACL policy are not configured in the current version.
 
+
+## Lab credentials
+
+The following passwords are used in this Packet Tracer simulation on **R-HQ and S-HQ only**:
+
+| Access type | Password |
+|---|---|
+| Enable secret | `SecureNet@123` |
+| Console login | `Cisco@123` |
+
+**Note:** These are educational lab credentials for the simulated devices, not production credentials. They are publicly visible in this repository. Do not reuse them on real systems or personal accounts.
+
 ## Author
 
 **Muhammad Abdullah**  
