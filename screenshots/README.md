@@ -1,22 +1,27 @@
-# Packet Tracer Screenshots
+# Packet Tracer Evidence
 
-Add genuine screenshots captured from the working Cisco Packet Tracer project. Keep each image clearly named and, where useful, add a short caption.
+This folder contains screenshots captured from the SecureNet Cisco Packet Tracer project. Images are grouped below by what they demonstrate.
 
-## Suggested evidence order
+## Topology
+- [Complete Logical Topology](Complete%20Logical%20Topology.png)
+- [Physical Topology](Physical%20Topology.png)
 
-1. `01-Logical-Topology.png` — Complete logical network.
-2. `02-Physical-Topology.png` — Physical workspace, if configured.
-3. `03-HQ-VLANs.png` — HQ VLAN configuration or `show vlan brief`.
-4. `04-Router-Interfaces.png` — Router interfaces and subinterfaces.
-5. `05-DHCP-Leases.png` — Client IP configuration showing DHCP assignment.
-6. `06-Routing-Table.png` — RIP routes from a router.
-7. `07-InterSite-Ping.png` — Successful ping between sites.
-8. `08-DNS-Resolution.png` — DNS lookup for `www.securenet.local`.
-9. `09-Website-Access.png` — Website opened using its DNS name.
+## Switching and routing
+- [HQ VLAN Configuration](HQ%20VLAN%20Configuration.png)
+- [Router Interfaces](Router%20Interfaces.png)
+- [Routing Table](Routing%20Table.png)
 
-## Evidence rules
+## Network services
+- [DHCP Server Configuration](DHCP%20Server%20Configuration.png)
+- [DHCP Client Assignment](DHCP%20Client%20Assignment.png)
+- [DNS Configuration](DNS%20Configuration.png)
+- [DNS Resolution](DNS%20Resolution.png)
 
-- Capture screenshots directly from Packet Tracer or the relevant client command window.
-- Keep command output readable and include the device name where possible.
-- Do not edit command output or create fake success screenshots.
-- Add only tests that were actually performed.
+## Connectivity and website
+- [Inter-VLAN Ping](Inter-VLAN%20Ping.png)
+- [Inter-Site Connectivity](Inter-Site%20Connectivity.png)
+- [Website Access](Website%20Access.png)
+
+## Notes
+- Screenshots are provided as visual evidence; consult the project file and testing notes for full context.
+- Keep original, readable captures. Do not alter CLI output or represent an unperformed test as successful.
