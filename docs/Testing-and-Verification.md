@@ -1,44 +1,96 @@
-# Testing and Verification
+# SecureNet — Testing and Verification
 
-The following tests were performed in the Cisco Packet Tracer simulation. Screenshots are stored in the [screenshots folder](../screenshots/).
+This document summarizes the checks performed on the SecureNet Cisco Packet Tracer simulation. Screenshots are indexed in the [screenshots folder](../screenshots/README.md).
 
-## 1. DHCP
-Client devices at HQ, Branch, and DR obtained addresses through DHCP. Remote-site address assignment uses DHCP relay.
+## 1. DHCP address assignment
 
-Useful checks:
+Client devices at HQ, Branch, and DR obtained IP addresses through DHCP. Remote-site clients use DHCP relay to reach the central DHCP server.
+
+**Client command:**
+
 ```text
 ipconfig /all
 ```
 
-## 2. VLAN and Interface Checks
+Check that the client has an IP address, subnet mask, default gateway, and DNS server appropriate to its network.
+
+## 2. VLAN and interface status
+
 HQ VLAN configuration and router interface status were inspected.
 
-Useful router/switch commands:
+**Switch command:**
+
 ```text
 show vlan brief
+```
+
+**Router command:**
+
+```text
 show ip interface brief
 ```
 
-## 3. Routing
-RIP version 2 is used for routing between HQ, Branch, and DR.
+## 3. Routing table
 
-Useful command:
+RIP version 2 provides dynamic routing between HQ, Branch, and DR.
+
+**Router command:**
+
 ```text
 show ip route
 ```
 
-## 4. Inter-Site Connectivity
-The following ping tests completed with 4 replies received and 0% packet loss:
-- Branch PC to HQ SOC host (192.168.10.100).
-- DR PC to HQ SOC host (192.168.10.100).
-- Branch PC to a DR host (192.168.70.x).
+Review the routing table for the remote LAN networks.
 
-## 5. DNS and HTTP
-The DNS record `www.securenet.local` resolves to `192.168.50.20`. The internal website was opened using:
+## 4. Inter-VLAN connectivity
+
+A ping test was used to confirm communication between different HQ VLANs.
+
+**Example command:**
+
+```text
+ping 192.168.10.100
+```
+
+Use the destination address appropriate to the client and VLAN being tested.
+
+## 5. Inter-site connectivity
+
+The following recorded ping checks completed successfully with **4 replies received and 0% packet loss**:
+
+- Branch PC to the HQ SOC host (`192.168.10.100`).
+- DR PC to the HQ SOC host (`192.168.10.100`).
+- Branch PC to a DR host in the `192.168.70.0/24` network.
+
+These results demonstrate connectivity for the tested endpoints; they do not imply that every possible host pair was tested.
+
+## 6. DNS and HTTP
+
+The internal DNS A record maps:
+
+`www.securenet.local → 192.168.50.20`
+
+From a client, use the hostname to open the internal website:
 
 ```text
 http://www.securenet.local
 ```
 
-## 6. Evidence
-See the image list in [screenshots/README.md](../screenshots/README.md). Only the tests represented by uploaded screenshots should be treated as visual evidence.
+A successful page load confirms that the tested client can resolve the hostname and reach the HTTP service.
+
+## 7. Evidence index
+
+The [screenshot evidence index](../screenshots/README.md) includes images for topology, VLANs, router interfaces, DHCP, routing, connectivity, DNS, and website access.
+
+## 8. Troubleshooting checklist
+
+If a test fails, check the following:
+
+1. Confirm that device interfaces and links are up.
+2. Verify the client IP address, subnet mask, gateway, and DNS settings.
+3. Check VLAN membership and trunk configuration where applicable.
+4. Confirm router subinterfaces and routing entries.
+5. Check DHCP pool settings and relay configuration.
+6. Verify the DNS record and HTTP service status.
+
+Only claim a test as successful when it has been performed and its result has been checked in Packet Tracer.
