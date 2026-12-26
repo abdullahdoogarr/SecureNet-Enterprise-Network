@@ -4,9 +4,9 @@ A Cisco Packet Tracer Computer Networks Lab project that connects three enterpri
 
 ## Project Owner
 
-| Name | Student ID | Role |
-|---|---|---|
-| Muhammad Abdullah | S2025408023 | Project Lead |
+| Name | Role |
+|---|---|
+| Muhammad Abdullah | Project Lead |
 
 ## Network Overview
 
