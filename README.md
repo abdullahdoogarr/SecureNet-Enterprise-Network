@@ -2,13 +2,11 @@
 
 A Cisco Packet Tracer Computer Networks Lab project that connects three enterprise locations: Head Office (HQ), Branch, and Disaster Recovery (DR).
 
-## Team
+## Project Owner
 
 | Name | Student ID | Role |
 |---|---|---|
-| Muhammad Abdullah | S2025408023 | Team Leader |
-| Moeeza Areej | S2024105053 | Team Member |
-| Muhammad Mahd | S2025408060 | Team Member |
+| Muhammad Abdullah | S2025408023 | Project Lead |
 
 ## Network Overview
 
@@ -51,16 +49,20 @@ The following tests were completed successfully in Packet Tracer:
 - Branch PC to DR PC ping: 4 received, 0% loss.
 - Website access using `http://www.securenet.local` from HQ, Branch, and DR.
 
-## Repository Contents
+## Repository Structure
 
-The Packet Tracer simulation file, screenshots, and final report will be added to this repository as they are uploaded. Test evidence should be captured directly from the working Packet Tracer simulation.
+- `SecureNet- Cybersecuirty Company Enterprise Network.pkt` — Packet Tracer simulation.
+- `docs/` — Project notes and documentation index.
+- `screenshots/` — Evidence screenshots from Packet Tracer.
+
+See the [documentation index](docs/README.md) and [screenshot evidence guide](screenshots/README.md) for the recommended organization.
 
 ## How to Open
 
 1. Install Cisco Packet Tracer.
-2. Download the `.pkt` project file from this repository once it is added.
+2. Download the `.pkt` project file from this repository.
 3. Open the file in Packet Tracer.
-4. Use the verification commands and tests documented in the project guide.
+4. Use the verification commands and tests documented in the project notes.
 
 ---
 **Course:** Computer Networks Lab  
