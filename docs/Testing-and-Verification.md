@@ -94,3 +94,15 @@ If a test fails, check the following:
 6. Verify the DNS record and HTTP service status.
 
 Only claim a test as successful when it has been performed and its result has been checked in Packet Tracer.
+
+
+## 9. Device login credentials
+
+For the configured HQ devices (**R-HQ and S-HQ only**), use:
+
+| Prompt / access | Password |
+|---|---|
+| Console login | `Cisco@123` |
+| Enable mode | `SecureNet@123` |
+
+Enter the console password at the `Password:` prompt. After reaching the device prompt, enter `enable` and provide the enable secret when requested. These credentials apply only to the selected HQ devices in this simulation.
