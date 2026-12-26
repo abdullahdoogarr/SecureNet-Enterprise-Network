@@ -1,69 +1,83 @@
-# SecureNet – Enterprise Network Infrastructure
+# SecureNet — Enterprise Network Infrastructure
 
-A Cisco Packet Tracer Computer Networks Lab project that connects three enterprise locations: Head Office (HQ), Branch, and Disaster Recovery (DR).
+A multi-site enterprise network designed, configured, and tested in **Cisco Packet Tracer** for a Computer Networks Lab project.
 
-## Project Owner
+**Project lead:** Muhammad Abdullah  
+**Student ID:** S2025408023  
+**Program:** BS Cybersecurity
 
-| Name | Role |
-|---|---|
-| Muhammad Abdullah | Project Lead |
+## Project at a glance
 
-## Network Overview
+SecureNet connects three locations:
+- **Headquarters (HQ):** Departmental VLANs and centralized network services.
+- **Branch:** Remote LAN connected to HQ.
+- **Disaster Recovery (DR):** Separate remote LAN connected to HQ.
 
-- **HQ:** Departmental VLANs for SOC, Network Administration, HR, IT Support, and Servers.
-- **Branch:** Separate branch LAN connected to HQ through a router.
-- **Disaster Recovery:** Separate DR LAN connected to HQ through a router.
-- **Routing:** RIP version 2 between HQ, Branch, and DR.
-- **Address assignment:** Central DHCP server with relay configured on client-facing router interfaces.
-- **Name resolution:** DNS record for `www.securenet.local`.
-- **Web service:** HTTP homepage hosted on the DNS/Web server.
+### Main technologies
+- VLAN segmentation and 802.1Q router-on-a-stick inter-VLAN routing.
+- RIP version 2 dynamic routing between sites.
+- Central DHCP with DHCP relay for remote networks.
+- DNS and internal HTTP website.
+- Basic console/enable access protection on selected HQ devices.
 
-## IP Addressing Plan
+## Network addressing
 
-| Segment | Network | Default Gateway |
+| Network | Subnet | Gateway |
 |---|---|---|
-| HQ – SOC (VLAN 10) | 192.168.10.0/24 | 192.168.10.1 |
-| HQ – Network Admin (VLAN 20) | 192.168.20.0/24 | 192.168.20.1 |
-| HQ – HR (VLAN 30) | 192.168.30.0/24 | 192.168.30.1 |
-| HQ – IT Support (VLAN 40) | 192.168.40.0/24 | 192.168.40.1 |
-| HQ – Servers (VLAN 50) | 192.168.50.0/24 | 192.168.50.1 |
+| HQ SOC — VLAN 10 | 192.168.10.0/24 | 192.168.10.1 |
+| HQ Network Admin — VLAN 20 | 192.168.20.0/24 | 192.168.20.1 |
+| HQ HR — VLAN 30 | 192.168.30.0/24 | 192.168.30.1 |
+| HQ IT Support — VLAN 40 | 192.168.40.0/24 | 192.168.40.1 |
+| HQ Servers — VLAN 50 | 192.168.50.0/24 | 192.168.50.1 |
 | Branch LAN | 192.168.60.0/24 | 192.168.60.1 |
 | DR LAN | 192.168.70.0/24 | 192.168.70.1 |
-| HQ–Branch WAN | 10.0.12.0/30 | HQ: 10.0.12.1; Branch: 10.0.12.2 |
-| HQ–DR WAN | 10.0.13.0/30 | HQ: 10.0.13.1; DR: 10.0.13.2 |
+| HQ–Branch WAN | 10.0.12.0/30 | .1 / .2 |
+| HQ–DR WAN | 10.0.13.0/30 | .1 / .2 |
 
-### Servers
+**Servers**
+- DHCP: `192.168.50.10`
+- DNS/HTTP: `192.168.50.20`
+- Internal hostname: `www.securenet.local`
 
-- DHCP server: `192.168.50.10`
-- DNS/HTTP server: `192.168.50.20`
-- DNS A record: `www.securenet.local → 192.168.50.20`
+## Verification summary
 
-## Verification Performed
+The Packet Tracer tests include DHCP address assignment, VLAN/interface inspection, RIP routing, inter-VLAN ping, inter-site ping, DNS resolution, and HTTP website access. Three recorded inter-site ping checks completed with 4 replies and 0% packet loss.
 
-The following tests were completed successfully in Packet Tracer:
+See [Testing and Verification](docs/Testing-and-Verification.md) and the [screenshot evidence index](screenshots/README.md).
 
-- DHCP address assignment for HQ, Branch, and DR clients.
-- Inter-VLAN and inter-site routing.
-- Branch PC to HQ SOC PC ping: 4 received, 0% loss.
-- DR PC to HQ SOC PC ping: 4 received, 0% loss.
-- Branch PC to DR PC ping: 4 received, 0% loss.
-- Website access using `http://www.securenet.local` from HQ, Branch, and DR.
+## Repository layout
 
-## Repository Structure
+```text
+SecureNet-Enterprise-Network/
+├── README.md
+├── SecureNet- Cybersecuirty Company Enterprise Network.pkt
+├── docs/
+│   ├── README.md
+│   ├── Project-Overview.md
+│   ├── IP-Addressing-Plan.md
+│   └── Testing-and-Verification.md
+└── screenshots/
+    ├── README.md
+    └── [Packet Tracer evidence images]
+```
 
-- `SecureNet- Cybersecuirty Company Enterprise Network.pkt` — Packet Tracer simulation.
-- `docs/` — Project notes and documentation index.
-- `screenshots/` — Evidence screenshots from Packet Tracer.
+## Open the simulation
 
-See the [documentation index](docs/README.md) and [screenshot evidence guide](screenshots/README.md) for the recommended organization.
+1. Download the `.pkt` file from the repository.
+2. Open Cisco Packet Tracer.
+3. Open the downloaded project file.
+4. Review the topology and use the commands in the testing document to verify devices and services.
 
-## How to Open
+## Project scope and limitations
 
-1. Install Cisco Packet Tracer.
-2. Download the `.pkt` project file from this repository.
-3. Open the file in Packet Tracer.
-4. Use the verification commands and tests documented in the project notes.
+This is an educational simulation. Basic device access protection was configured on R-HQ and S-HQ only; it was not applied to every network device. SSH and a dedicated firewall/ACL policy are not configured in the current version. The project should not be described as a fully hardened production network.
+
+## Documentation
+
+- [Project overview](docs/Project-Overview.md)
+- [IP addressing plan](docs/IP-Addressing-Plan.md)
+- [Testing and verification](docs/Testing-and-Verification.md)
+- [Screenshot evidence](screenshots/README.md)
 
 ---
-**Course:** Computer Networks Lab  
-**Project:** SecureNet – Enterprise Network Infrastructure
+*Computer Networks Lab | SecureNet Enterprise Network*
