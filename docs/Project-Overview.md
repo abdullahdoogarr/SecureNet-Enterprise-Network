@@ -70,3 +70,15 @@ Refer to [Testing and Verification](Testing-and-Verification.md) for the recorde
 ## 8. Project scope
 
 This project demonstrates core enterprise networking concepts in a simulated environment. It is intended for academic learning and demonstration, not as a fully secured production network.
+
+
+## 7. Lab credentials
+
+The following credentials are configured on **R-HQ and S-HQ only**:
+
+| Access type | Password |
+|---|---|
+| Enable secret | `SecureNet@123` |
+| Console login | `Cisco@123` |
+
+These are Packet Tracer lab credentials for academic demonstration. They are not production credentials.
